@@ -21,7 +21,8 @@ const MIEMBROS = [
   { id: 'tertuliana',personaje: 'Tertuliana Tombsworn',real: 'Javier Jerez',   clase: 'Paladín no-muerto',   img: 'images/tertuliana.jpg' },
   { id: 'monolita',  personaje: 'Monolita Tombsworn',  real: 'Manolito',       clase: 'Druida Skyborne',     img: 'images/monolita.jpg' },
   { id: 'kanutova',  personaje: 'Kanutova Tombsworn',  real: 'Kanutova',       clase: 'Sacerdote no-muerto', img: 'images/kanutova.jpg' },
-  { id: 'js',        personaje: 'Js Tombsworn',        real: 'Js',             clase: 'Cazador orco',        img: 'images/js.jpg' }
+  { id: 'js',        personaje: 'Js Tombsworn',        real: 'Js',             clase: 'Cazador orco',        img: 'images/js.jpg' },
+  { id: 'roncola',   personaje: 'RonCola Tombsworn',   real: 'RonCola',        clase: 'Mago troll',          img: 'images/roncola.jpg' }
 ];
 
 const ESTADOS = [
