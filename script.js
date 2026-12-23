@@ -31,6 +31,12 @@ const ESTADOS = [
   { id: 'tarde',  label: 'Llego tarde', badge: 'TARDE' },
   { id: 'novoy',  label: 'No voy',      badge: 'NO VOY' }
 ];
+const ROLES_POR_CLASE = {
+  william: ['tanque','dps','sanador'], tertuliana: ['tanque','dps','sanador'],
+  monolita: ['tanque','dps','sanador'],
+  zekken: ['dps'], roncola: ['dps'], jenara: ['dps'], js: ['dps'],
+  kanutova: ['dps','sanador']
+};
 const ROLES = [
   { id: '',        label: 'Rol…' },
   { id: 'tanque',  label: '🛡️ Tanque' },
@@ -248,7 +254,7 @@ function tarjetaMiembro(conv, m) {
         ${ESTADOS.map(e => `<button data-act="estado" data-part="${m.id}" data-estado="${e.id}" class="${resp.estado === e.id ? 'on-' + e.id : ''}">${e.label}</button>`).join('')}
       </div>
       <select data-act="rol" data-part="${m.id}" aria-label="Rol de ${esc(m.personaje)}">
-        ${ROLES.map(r => `<option value="${r.id}" ${resp.rol === r.id ? 'selected' : ''}>${r.label}</option>`).join('')}
+        ${ROLES.map(r => { const permitido = r.id === '' || (ROLES_POR_CLASE[m.id] || []).includes(r.id); return `<option value="${r.id}" ${resp.rol === r.id && permitido ? 'selected' : ''} ${permitido ? '' : 'disabled'}>${r.label}</option>`; }).join('')}
       </select>
       <input type="text" data-act="nota" data-part="${m.id}" maxlength="120" placeholder="Nota (opcional)" value="${esc(resp.nota || '')}">
     </div>
@@ -261,14 +267,34 @@ function circuloGrupo(conv) {
     const ang = (i / MIEMBROS.length) * Math.PI * 2 - Math.PI / 2;
     const x = 50 + 42 * Math.cos(ang), y = 50 + 42 * Math.sin(ang);
     const dentro = estadoDe(conv.id, m.id) === 'voy';
-    return `<div class="slot ${dentro ? 'in' : ''}" style="left:${x}%;top:${y}%">
-      <img src="${m.img}" alt="${esc(m.personaje)}"><span>${esc(m.personaje.split(' ')[0])}</span></div>`;
+    const resp = respuestaDe(conv.id, m.id);
+    const iconoRol = dentro && resp ? ({ tanque: '🛡️', sanador: '✨', dps: '⚔️' }[resp.rol] || '') : '';
+    const claseCorta = { william:'Paladín', tertuliana:'Paladín', zekken:'Pícaro', jenara:'Cazador', js:'Cazador', monolita:'Druida', kanutova:'Sacerdote', roncola:'Mago' }[m.id] || '';
+    const iconoClase = { william:'🔨', tertuliana:'🔨', zekken:'🗡️', jenara:'🏹', js:'🏹', monolita:'🌿', kanutova:'☀️', roncola:'🔮' }[m.id] || '';
+    const colorClase = { william:'#f58cba', tertuliana:'#f58cba', zekken:'#fff569', jenara:'#aad372', js:'#aad372', monolita:'#ff7c0a', kanutova:'#ffffff', roncola:'#3fc7eb' }[m.id] || '#3fae5a';
+    return `<div class="slot ${dentro ? 'in' : ''}" style="left:${x}%;top:${y}%;--clase:${colorClase}">
+      <img src="${m.img}" alt="${esc(m.personaje)}">${iconoClase ? `<em class="clase-icon" title="${esc(claseCorta)}">${iconoClase}</em>` : ''}${dentro ? '<em class="check-icon">✓</em>' : ''}${iconoRol ? `<em class="rol-icon" title="${esc(resp.rol)}">${iconoRol}</em>` : ''}<span>${esc(m.personaje.split(' ')[0])}</span></div>`;
+  }).join('');
+  const CLASE_CORTA = { william:'Paladín', tertuliana:'Paladín', zekken:'Pícaro', jenara:'Cazador', js:'Cazador', monolita:'Druida', kanutova:'Sacerdote', roncola:'Mago' };
+  const COLOR_CLASE = { william:'#f58cba', tertuliana:'#f58cba', zekken:'#fff569', jenara:'#aad372', js:'#aad372', monolita:'#ff7c0a', kanutova:'#ffffff', roncola:'#3fc7eb' };
+  const confirmadosLista = MIEMBROS.filter(m => estadoDe(conv.id, m.id) === 'voy');
+  const grupos = [
+    { rol:'tanque',  titulo:'🛡️ Tanques' },
+    { rol:'dps',     titulo:'⚔️ DPS' },
+    { rol:'sanador', titulo:'✨ Healers' },
+    { rol:'',        titulo:'Sin rol' }
+  ].map(g => {
+    const gente = confirmadosLista.filter(m => ((respuestaDe(conv.id, m.id) || {}).rol || '') === g.rol);
+    if (!gente.length && g.rol === '') return '';
+    const items = gente.map(m => `<li style="color:${COLOR_CLASE[m.id] || '#e8e3d3'}">${esc(CLASE_CORTA[m.id] || '')} ${g.rol === 'tanque' ? 'tanque' : g.rol === 'dps' ? 'DPS' : g.rol === 'sanador' ? 'healer' : ''} — ${esc(m.personaje.split(' ')[0])}</li>`).join('');
+    return `<div class="desglose-grupo"><h4>${g.titulo}: ${gente.length}</h4>${gente.length ? `<ul>${items}</ul>` : '<p class="roles">Ninguno todavía</p>'}</div>`;
   }).join('');
   return `
   <section class="circle-wrap">
     <h3>Grupo confirmado</h3>
     <p class="roles">${confirmados} de ${MIEMBROS.length} dentro del círculo</p>
     <div class="circle"><div class="center">${confirmados}/${MIEMBROS.length}</div>${slots}</div>
+    <div class="desglose">${grupos}</div>
   </section>`;
 }
 

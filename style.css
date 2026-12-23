@@ -87,9 +87,16 @@ header,main,footer,.gate{position:relative;z-index:1}
 .circle .slot{position:absolute;width:64px;text-align:center;transform:translate(-50%,-50%)}
 .circle .slot img{width:56px;height:56px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--grey);filter:grayscale(.9);opacity:.45}
 .circle .slot span{display:block;font-size:.62rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.circle .slot.in img{border-color:var(--green);filter:none;opacity:1;box-shadow:0 0 14px rgba(63,174,90,.8)}
-.circle .slot.in span{color:#9fe0ae}
+.circle .slot.in img{border-color:var(--clase,#3fae5a);filter:none;opacity:1;box-shadow:0 0 14px var(--clase,#3fae5a)}
+.circle .slot.in span{color:var(--clase,#9fe0ae)}
 .circle .center{position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;color:var(--gold2)}
 .roles{color:var(--muted);font-size:.92rem}
 .toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);color:var(--text);padding:.6rem 1.1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10}
 .toast.show{opacity:1}
+
+.circle .slot .rol-icon{position:absolute;top:-6px;right:2px;font-style:normal;font-size:1rem;background:rgba(0,0,0,.7);border:1px solid var(--gold);border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center}
+.circle .slot .check-icon{position:absolute;bottom:14px;right:2px;font-style:normal;font-weight:bold;font-size:.8rem;color:#06280f;background:var(--clase,#3fae5a);border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center}
+.circle .slot .clase-icon{position:absolute;top:-6px;left:2px;font-style:normal;font-size:.95rem;background:rgba(0,0,0,.7);border:1px solid var(--clase,#c9a227);border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center}
+.desglose{text-align:left;margin-top:1rem;display:grid;gap:.8rem}
+.desglose-grupo h4{margin:.2rem 0;color:var(--gold2)}
+.desglose-grupo ul{margin:.2rem 0;padding-left:1.2rem;color:var(--text)}
