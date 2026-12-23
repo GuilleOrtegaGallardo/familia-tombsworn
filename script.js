@@ -39,6 +39,8 @@ const ROLES = [
 
 const COMPARTIDO = Boolean(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey);
 const LS_KEY = 'familia-tombsworn-v1';
+const GATE_HASH = '812dcf966a06c33ca3db2ff5f4ea3f8992d3ad645885ffbd5248fa1929583bdd';
+const GATE_SESSION_KEY = 'familia-tombsworn-acceso';
 
 let convocatorias = [];   // {id,titulo,dia,hora_inicio,hora_fin,archivada}
 let respuestas = [];      // {convocatoria_id,participante,estado,rol,nota}
@@ -361,8 +363,19 @@ app.addEventListener('submit', async e => {
   } catch (err) { console.error(err); toast('Error al guardar. Revisa la conexión.'); }
 });
 
-/* ---------- arranque y refresco compartido ---------- */
-(async () => {
+/* ---------- acceso del grupo ---------- */
+async function sha256Hex(texto) {
+  const datos = new TextEncoder().encode(texto);
+  const hash = await crypto.subtle.digest('SHA-256', datos);
+  return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+let appIniciada = false;
+async function iniciarApp() {
+  if (appIniciada) return;
+  appIniciada = true;
+  document.getElementById('gate').hidden = true;
+  document.getElementById('app-shell').hidden = false;
   try { await cargar(); } catch (err) { console.error(err); toast('No se pudo cargar el estado compartido.'); }
   render();
   if (COMPARTIDO) {
@@ -371,4 +384,29 @@ app.addEventListener('submit', async e => {
       try { await cargar(); render(); } catch (err) { console.warn('Refresco fallido', err); }
     }, CONFIG.pollMs);
   }
-})();
+}
+
+document.getElementById('gate-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = document.getElementById('gate-password');
+  const error = document.getElementById('gate-error');
+  try {
+    if (await sha256Hex(input.value) === GATE_HASH) {
+      sessionStorage.setItem(GATE_SESSION_KEY, '1');
+      input.value = '';
+      error.hidden = true;
+      await iniciarApp();
+    } else {
+      error.hidden = false;
+      input.select();
+    }
+  } catch (err) {
+    console.error(err);
+    error.textContent = 'No se pudo comprobar la contraseña en este navegador.';
+    error.hidden = false;
+  }
+});
+
+if (sessionStorage.getItem(GATE_SESSION_KEY) === '1') {
+  iniciarApp();
+}

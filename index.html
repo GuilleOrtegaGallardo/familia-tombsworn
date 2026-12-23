@@ -7,6 +7,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<section id="gate" class="gate" aria-labelledby="gate-title">
+  <form id="gate-form" class="gate-card">
+    <p class="eyebrow">⚔️ World of Warcraft · Horda</p>
+    <h1 id="gate-title">Familia Tombsworn</h1>
+    <p class="sub">Introduce la contraseña del grupo para entrar.</p>
+    <label for="gate-password">Contraseña</label>
+    <input id="gate-password" name="password" type="password" autocomplete="current-password" required autofocus>
+    <p id="gate-error" class="gate-error" role="alert" hidden>Contraseña incorrecta. Inténtalo de nuevo.</p>
+    <button class="btn primary" type="submit">Entrar</button>
+  </form>
+</section>
+
+<div id="app-shell" hidden>
 <header class="hero">
   <p class="eyebrow">⚔️ World of Warcraft · Horda</p>
   <h1>Familia Tombsworn</h1>
@@ -19,6 +32,7 @@
 <footer>
   <p>Familia Tombsworn · William · Zekken · Jenara · Tertuliana · Monolita · Kanutova · Js</p>
 </footer>
+</div>
 
 <script src="script.js"></script>
 </body>
