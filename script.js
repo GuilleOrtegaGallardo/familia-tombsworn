@@ -21,8 +21,8 @@ const MIEMBROS = [
   { id: 'tertuliana',personaje: 'Tertuliana Tombsworn',real: 'Javier Jerez',   clase: 'Paladín no-muerto',   img: 'images/tertuliana.jpg' },
   { id: 'monolita',  personaje: 'Monolita Tombsworn',  real: 'Manolito',       clase: 'Druida Skyborne',     img: 'images/monolita.jpg' },
   { id: 'kanutova',  personaje: 'Kanutova Tombsworn',  real: 'Kanutova',       clase: 'Sacerdote no-muerto', img: 'images/kanutova.jpg' },
-  { id: 'js',        personaje: 'Js Tombsworn',        real: 'Js',             clase: 'Cazador orco',        img: 'images/js.jpg' },
-  { id: 'roncola',   personaje: 'RonCola Tombsworn',   real: 'RonCola',        clase: 'Mago troll',          img: 'images/roncola.jpg' }
+  { id: 'js',        personaje: 'Wiskicola Tombsworn',        real: 'Js',             clase: 'Cazador orco',        img: 'images/js.jpg' },
+  { id: 'roncola',   personaje: 'Ronnaranja Tombsworn', real: 'Ronnaranja',        clase: 'Mago troll',          img: 'images/roncola.jpg' }
 ];
 
 const ESTADOS = [
@@ -217,6 +217,7 @@ function vistaLista() {
   const activas = convocatorias.filter(c => !c.archivada);
   const archivadas = convocatorias.filter(c => c.archivada);
   app.innerHTML = `
+    <img class="logo-banner" src="images/logo.jpg" alt="Familia Tombsworn">
     <div class="toolbar">
       <h2>Convocatorias</h2>
       <button class="btn primary" data-act="nueva">＋ Nueva convocatoria</button>
@@ -237,7 +238,7 @@ function tarjetaMiembro(conv, m) {
   return `
   <article class="member">
     <div class="photo">
-      <img src="${m.img}" alt="${esc(m.personaje)}">
+      <img class="blur" src="${m.img}" alt="" aria-hidden="true"><img class="poster" src="${m.img}" alt="${esc(m.personaje)}">
       <span class="badge ${resp.estado || ''}">${est ? est.badge : 'SIN RESPONDER'}</span>
     </div>
     <div class="body">
@@ -278,6 +279,7 @@ function vistaDetalle(id) {
   app.innerHTML = `
     <button class="btn small" data-act="volver">← Convocatorias</button>
     <div class="detail-head">
+      <img class="logo-mini" src="images/logo.jpg" alt="Familia Tombsworn">
       <div>
         <h2>${esc(conv.titulo)}${conv.archivada ? ' <small>(archivada)</small>' : ''}</h2>
         <p class="when">📅 ${esc(fmtDia(conv.dia))} · 🕘 ${esc(fmtHora(conv.hora_inicio))}–${esc(fmtHora(conv.hora_fin))}</p>
