@@ -11,6 +11,21 @@ no-muerto), Jenara (Daniel Quesada, cazador orco), Tertuliana (Javier Jerez,
 paladín no-muerto), Monolita (Manolito, druida Skyborne), Kanutova
 (sacerdote no-muerto) y Js (cazador orco).
 
+## Tecnología
+
+- **HTML5** (`index.html`): estructura de la página y pantalla de acceso con
+  contraseña del grupo.
+- **CSS3** (`style.css`): diseño oscuro/dorado, tarjetas de personaje y
+  círculo de grupo confirmado; responsive para móvil y escritorio.
+- **JavaScript vanilla** (`script.js`, sin frameworks ni dependencias):
+  lógica de convocatorias y respuestas, contraseña comprobada con hash
+  SHA-256 (`crypto.subtle`), sesión en `sessionStorage` y datos en
+  `localStorage` en modo local.
+- **Supabase (PostgreSQL)** opcional: base de datos online gratuita para el
+  estado compartido, consumida desde el navegador con su API REST (`fetch`)
+  y refresco por polling.
+- **GitHub Pages**: alojamiento estático de la página.
+
 ## Archivos
 
 - `index.html`, `style.css`, `script.js` — la app (sin dependencias).
